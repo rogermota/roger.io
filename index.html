@@ -1,24 +1,538 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB" data-v="a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rogerio Mota</title>
-<meta name="description" content="Rogerio Mota, UX and product designer. Portfolio coming soon.">
+<title>Rogerio Mota — UX &amp; Product Designer, London</title>
+<meta name="description" content="Rogerio Mota, UX and product designer in London. I design products and the tools that make them.">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="icon" href="data:,">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pre');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-         font: 400 1.125rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-         background: Canvas; color: CanvasText; }
-  main { padding: 2rem; max-width: 36rem; }
-  h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.1; margin: 0 0 .5rem; letter-spacing: -.02em; }
-  p { margin: 0; opacity: .8; }
+:root{
+  --bg:#F6F5F1; --ink:#141414; --mute:#6B6A65; --acc:#E1245A; --acc-rgb:225,36,90;
+  /* Helvetica for now (his call, 24 Dec); Helvetica Neue first because plain Helvetica on Apple has no Medium, so the 500 name would fall to Regular */
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --ease:cubic-bezier(.65,0,.15,1);          /* draw-on: slow in, long settle */
+  --out:cubic-bezier(.16,1,.3,1);             /* set-in: expo out, no overshoot, so the name never bobs */
+  --dur:600ms; --st:24ms;
+}
+/* Type variants from research-type-hierarchy-2026-12-22.md section 4. Sizes, line-heights, gaps and max-widths
+   interpolate linearly from the 390 value to the 1440 value and clamp at both ends. Tracking and colour
+   step at 600px, since letter-spacing cannot be interpolated from a viewport unit. */
+/* A and C re-set 24 Dec on the same rules as B: Helvetica, classic-scale sizes in steps, 8px spacing; phone and tablet steps in the media queries */
+html[data-v=a]{
+  --n-size:64px; --n-lh:64px; --n-track:-.025em; --n-col:#141414;
+  --s-size:32px; --s-lh:40px; --s-track:-.015em; --s-col:#6B6B64;   /* tagline: C's grey (contrast 4.9:1 on the page), between B's 24 and C's 48 (his ask, 24 Dec) */
+  --gap0:8px; --gap1:16px; --st-max:712px;
+  --m-size:14px; --m-lh:16px; --m-track:.04em;
+}
+/* B (chosen 24 Dec): steps, not fluid sizes. Type from the classic typographic scale (14, 18, 24, 48, 72, 96), spacing on the 8px grid
+   (his ask, 24 Dec: "the usual mathematical ones"). Phone and tablet steps are in the media queries below. */
+html[data-v=b]{
+  --n-size:96px; --n-lh:96px; --n-track:-.03em; --n-col:#141414;
+  --s-size:24px; --s-lh:32px; --s-track:-.01em; --s-col:#2B2B28;
+  --gap0:8px; --gap1:24px; --gap2:48px;
+  --st-max:712px;   /* exactly 8 of the 12 columns (8 x 68 + 7 x 24), so the guide lands on column edges */
+  --m-size:14px; --m-lh:16px; --m-track:.04em;
+}
+html[data-v=c]{
+  --n-size:48px; --n-lh:56px; --n-track:-.02em; --n-col:#141414;
+  --s-size:48px; --s-lh:56px; --s-track:-.02em; --s-col:#6B6B64;
+  --gap0:8px; --gap1:0px; --st-max:1000px;
+  --m-size:14px; --m-lh:16px; --m-track:.04em;
+}
+@media (min-width:600px) and (max-width:999px){
+  html[data-v=a]{--n-size:56px;--n-lh:56px;--s-size:28px;--s-lh:32px;--st-max:600px}
+  html[data-v=c]{--n-size:36px;--n-lh:40px;--s-size:36px;--s-lh:40px;--st-max:600px}
+  html[data-v=b]{--n-size:72px;--n-lh:72px;--s-size:24px;--s-lh:32px;--gap0:8px;--gap1:16px;--st-max:560px}
+}
+@media (max-width:599px){
+  html[data-v=a]{--n-size:40px;--n-lh:40px;--s-size:20px;--s-lh:24px;--s-track:0em;--gap0:4px;--gap1:16px;--st-max:342px}
+  html[data-v=b]{--n-size:48px;--n-lh:48px;--n-track:-.025em;--s-size:18px;--s-lh:24px;--s-track:0em;--gap0:4px;--gap1:16px;--st-max:342px}
+  html[data-v=c]{--n-size:28px;--n-lh:32px;--s-size:28px;--s-lh:32px;--gap0:4px;--st-max:342px}
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);min-height:100svh;position:relative;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* ---------- the page ---------- */
+/* z-index above the construction layer: guides sit behind the type. The 24px bottom padding is the optical offset: the block centres slightly high. */
+.stack{position:absolute;left:0;right:0;top:0;z-index:1;padding-bottom:24px}
+html:not(.js) .stack{position:static;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.t{display:block;width:fit-content;margin-inline:auto;text-align:center;position:relative;
+   transition:opacity .4s ease,clip-path .8s var(--out),font-size .3s ease,line-height .3s ease,letter-spacing .3s ease,color .3s ease,margin-top .3s ease,max-width .3s ease;transition-delay:var(--td,0s)}
+.t:focus-visible{outline:2px solid var(--acc);outline-offset:10px;border-radius:2px}
+h1{font-weight:500;font-size:var(--n-size);line-height:var(--n-lh);letter-spacing:var(--n-track);color:var(--n-col)}
+.statement{margin-top:var(--gap1);font-weight:400;font-size:var(--s-size);line-height:var(--s-lh);letter-spacing:var(--s-track);color:var(--s-col);max-width:var(--st-max);text-wrap:balance}
+/* role is the eyebrow above the name; London moved to the footer line (his call, 24 Dec) */
+.role{font:400 var(--m-size)/var(--m-lh) var(--mono);letter-spacing:var(--m-track);text-transform:uppercase;color:#5E5E58}
+/* eyebrow: Helvetica Medium capitals at 14px, tracked +0.06em, sized to read like the 20px small caps (24 Dec: small caps dropped as too thin) [R]; source text keeps normal case for screen readers. Rule kept: small caps, if used, are never mixed with full capitals [R] */
+.role.role{font:500 14px/16px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:#4A4A45}
+/* eyebrow to name: 8px (phone 4) by his call, 24 Dec; the name's line box already adds about 15px above its capitals at 96px */
+h1{margin-top:var(--gap0,8px)}
+.made{order:-1;margin-bottom:16px;font:400 14px/16px var(--sans);color:#4A4A45}
+/* intro: lines are unmasked from below, so nothing moves and the guides never sit off the type */
+.pre .t{opacity:0;clip-path:inset(100% -40px -40px -40px)}
+.pre .dock{opacity:0}
+.t{clip-path:inset(-40px)}
+.t.free{clip-path:none}
+body.inspecting .t:not(.cur){opacity:.45}
+
+/* ---------- construction layer (decorative) ---------- */
+.cons{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.cons.show{opacity:1;visibility:visible;transition:opacity .2s ease}
+.cons.intro{--dur:420ms;--st:14ms}
+.cons>*{position:absolute}
+.cons [data-d]{transition:transform 0s linear .3s,clip-path 0s linear .3s,background-color .4s}
+.cons.show [data-d]{transform:none;transition:transform var(--dur) var(--ease) calc(var(--i,0)*var(--st)),clip-path var(--dur) var(--ease) calc(var(--i,0)*var(--st)),background-color .4s}
+.col{top:0;bottom:0;background:rgba(var(--acc-rgb),.03);transform:scaleY(0);transform-origin:50% 0}
+.col.in{background:rgba(var(--acc-rgb),.055)}
+.col.new{animation:fade .35s ease both}
+.base{background:repeating-linear-gradient(to bottom,rgba(var(--acc-rgb),.07) 0 1px,transparent 1px 8px);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 48px,#000 calc(100% - 48px),transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 48px,#000 calc(100% - 48px),transparent);clip-path:inset(0 50% 0 50%)}
+.cons.show .base,.cons.show .br{clip-path:inset(0)}
+.cxl{left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:rgba(var(--acc-rgb),.55);transform:scaleY(0);transform-origin:50% 50%}
+.cyl{left:0;right:0;top:50%;height:1px;background:rgba(var(--acc-rgb),.35);transform:scaleX(0);transform-origin:50% 50%}
+.gl{top:0;bottom:0;width:1px;margin-left:-.5px;background:rgba(var(--acc-rgb),.75);transform:scaleY(0);transform-origin:50% 0}
+.dim{height:1px;background:var(--acc);transform:scaleX(0);transform-origin:50% 50%}
+.band{background:rgba(var(--acc-rgb),.08);transform:scaleY(0);transform-origin:50% 0}
+.br{height:9px;background:linear-gradient(var(--acc),var(--acc)) 0 50%/100% 1px no-repeat;clip-path:inset(0 100% 0 0)}
+.br::before,.br::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:var(--acc)}
+.br::before{left:0}.br::after{right:0}
+.lab,.pill{font:500 10px/16px var(--mono);letter-spacing:0;white-space:nowrap}
+.lab{color:var(--acc);transform:translateX(-50%);opacity:0;transition:opacity .2s}
+.lab.l{transform:none}
+.cons.show .lab,.cons.show .pill{opacity:1;transition:opacity .4s ease calc(var(--dur)*.55 + var(--i,0)*var(--st))}
+.pill{padding:0 5px;border-radius:3px;background:var(--acc);color:#fff;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}
+
+/* ---------- inspection layer (decorative) ---------- */
+.insp{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .18s ease}
+.insp.on{opacity:1}
+.insp>*,.dyn>*{position:absolute}
+.dyn{inset:0}
+.bb{outline:1px solid var(--acc);background:rgba(var(--acc-rgb),.05);transition:left .3s var(--out),top .3s var(--out),width .3s var(--out),height .3s var(--out)}
+.bb.snap{transition:none}
+.bb i{position:absolute;width:6px;height:6px;background:#fff;border:1px solid var(--acc);margin:-3px 0 0 -3px}
+.bb i:nth-child(1){left:0;top:0}.bb i:nth-child(2){left:100%;top:0}.bb i:nth-child(3){left:0;top:100%}.bb i:nth-child(4){left:100%;top:100%}
+.rl{background:var(--acc)}
+.rl.v{width:1px;margin-left:-.5px;transform-origin:50% 0}
+.rl.h{height:1px;margin-top:-.5px;transform-origin:0 50%}
+.rl.v::before,.rl.v::after{content:"";position:absolute;left:-4px;width:9px;height:1px;background:var(--acc)}
+.rl.v::before{top:0}.rl.v::after{bottom:0}
+.rl.h::before,.rl.h::after{content:"";position:absolute;top:-4px;height:9px;width:1px;background:var(--acc)}
+.rl.h::before{left:0}.rl.h::after{right:0}
+.cl{top:0;bottom:0;left:50%;width:0;border-left:1px dashed rgba(var(--acc-rgb),.45)}
+.tag{padding:0 6px;border-radius:3px;background:var(--acc);color:#fff;font:500 10px/18px var(--mono);white-space:nowrap}
+.dyn .pill{opacity:1}
+.dyn.enter .rl.v{animation:dv .28s var(--ease) both}
+.dyn.enter .rl.h{animation:dh .28s var(--ease) both}
+.dyn.enter .pill,.dyn.enter .tag{animation:fade .24s ease .12s both}
+@keyframes dv{from{transform:scaleY(0)}}
+@keyframes dh{from{transform:scaleX(0)}}
+@keyframes fade{from{opacity:0}}
+.panel{position:fixed;z-index:3;width:248px;padding:12px 14px 10px;background:#fff;border:1px solid rgba(20,20,20,.1);border-radius:8px;box-shadow:0 12px 32px -12px rgba(20,20,20,.18);
+  font:400 11px/16px var(--mono);color:var(--ink);pointer-events:none;opacity:0;transition:opacity .18s ease}
+.panel.on{opacity:1}
+.panel .ph{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid rgba(20,20,20,.08)}
+.panel .ph b{font-weight:500;color:var(--acc)}
+.panel .ph span{color:var(--mute)}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.panel dl>div{display:contents}
+.panel dt{color:var(--mute);white-space:nowrap}
+.panel dd{text-align:right;white-space:nowrap}
+.panel .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(20,20,20,.18);vertical-align:-1px}
+.panel.fresh .ph,.panel.fresh dl{animation:fade .2s ease both}
+@media (max-width:599px){
+  .panel{width:auto;left:16px;right:16px;padding:10px 12px 8px;font-size:10.5px}
+  .panel dl{grid-template-columns:1fr 1fr 1fr;gap:8px 12px}
+  .panel dl>div{display:block}
+  .panel dl>div:first-child{grid-column:1/-1}
+  .panel dt{font-size:9.5px}
+  .panel dd{text-align:left}
+}
+
+/* ---------- controls ---------- */
+/* centred at the bottom: the grid toggle sits on the viewport centre line, checked by the centre-x test */
+.dock{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;font:400 11px/1 var(--mono);transition:opacity .6s ease .8s}
+.ctl{display:inline-flex;align-items:center;height:32px;border:1px solid rgba(20,20,20,.14);border-radius:8px;background:#fff;color:var(--ink);font:inherit;letter-spacing:.01em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.tog{gap:10px;padding:0 6px 0 12px;transition:background-color .2s,color .2s,border-color .2s}
+.tog:hover{border-color:rgba(20,20,20,.4)}
+.tog .dot{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;opacity:.55;transition:background-color .2s,box-shadow .2s,opacity .2s}
+.tog kbd{font:inherit;display:grid;place-items:center;width:20px;height:20px;border-radius:4px;border:1px solid currentColor;opacity:.4}
+.tog[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tog[aria-pressed=true] .dot{background:var(--acc);box-shadow:none;opacity:1}
+/* column picker hidden: he does not want it with the grid on (24 Dec). Out of the dock's flow, */
+.step{display:none !important}
+/* out of the dock's flow, so the hidden stepper leaves no gap between the footer line and the toggle; it shows above the footer */
+.step{position:absolute;bottom:100%;margin-bottom:8px;padding-left:12px;gap:2px;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .25s ease,transform .3s var(--out),visibility 0s .25s}
+body.cons-on .step{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease .35s,transform .4s var(--out) .35s}
+.step span{color:var(--mute);margin-right:8px}
+.step output{min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
+.step button{width:30px;height:30px;border-radius:6px;font-size:14px;line-height:1;transition:background-color .15s}
+.step button:hover{background:rgba(20,20,20,.06)}
+.dock button:focus-visible,.grip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.grip{position:fixed;z-index:3;width:32px;height:32px;margin:-16px 0 0 -16px;padding:0;display:grid;place-items:center;cursor:ew-resize;touch-action:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s;border-radius:50%}
+.grip::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff;border:1.5px solid var(--acc);transition:transform .2s var(--out)}
+.grip:hover::before,body.dragging .grip::before{transform:scale(1.25)}
+body.cons-on .grip{opacity:1;visibility:visible;transition:opacity .35s ease .6s}
+body.dragging{user-select:none;-webkit-user-select:none;cursor:ew-resize}
+@media (pointer:coarse){.grip{width:44px;height:44px;margin:-22px 0 0 -22px}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
+  .cons.show .base,.cons.show .br{clip-path:none}
+}
+
+
+/* hand kerning on the name (his ask, 24 Dec), set by eye for Helvetica Neue Medium at 96px: R-o tighter, r-i opened, i-o tighter, o-t opened, t-a tighter, word space narrower. --k adds to the h1 tracking after that letter. aria-label on the h1 so screen readers read the name whole, not letter by letter */
+.kn span{letter-spacing:calc(var(--n-track) + var(--k,0em))}
+/* font-kerning on: the browser already applies the font's pairs (tested 24 Dec: AV and To kern), but Apple's Helvetica and Helvetica Neue, and Arial, have no pairs for any letter pair in this name, so the spans above do all of it */
+h1{word-spacing:-.06em;font-kerning:normal}
+
+/* grid layer (.cons) sits above the content (z 2), as Figma draws layout grids on top (his call, 24 Dec) */
+/* object box: 128px tall (phone 96), width from each image's aspect so the box hugs the image; Gemini's own soft shadow is
+   kept in the image (cut3: flat-fielded, shadow as an alpha overlay), since a drawn shadow sat in the wrong place (his calls, 24 Dec) */
+.el{display:none;height:var(--el);width:calc(var(--el) * var(--ar,1));margin:0 auto 24px;background:var(--img) center/contain no-repeat;--el:128px}
+@media (max-width:599px){.el{--el:96px;margin-bottom:16px}}  /* object to eyebrow: 24px, phone 16 (his call, 24 Dec: 16 too tight) */
 </style>
 </head>
 <body>
-<main>
-  <h1>Rogerio Mota</h1>
-  <p>UX and product designer. Portfolio coming soon.</p>
+<main class="stack" id="stack">
+  <p class="t role" tabindex="0" data-name="p.eyebrow">UX &amp; Product Designer</p>
+  <h1 class="t" tabindex="0" data-name="h1" aria-label="Rogerio Mota"><span class="kn" aria-hidden="true"><span style="--k:-.012em">R</span>oge<span style="--k:.014em">r</span><span style="--k:-.006em">i</span>o M<span style="--k:.006em">o</span><span style="--k:-.016em">t</span>a</span></h1>
+  <p class="t statement" tabindex="0" data-name="p.statement">I design products and the tools that make them</p>
 </main>
+
+<div class="cons" id="cons" aria-hidden="true"></div>
+<div class="insp" id="insp" aria-hidden="true"><div class="bb" id="bb"><i></i><i></i><i></i><i></i></div><div class="dyn" id="dyn"></div></div>
+<div class="panel" id="panel" aria-hidden="true"></div>
+
+<button type="button" class="grip" id="gripL" role="slider" aria-orientation="horizontal" aria-label="Text measure, left guide"></button>
+<button type="button" class="grip" id="gripR" role="slider" aria-orientation="horizontal" aria-label="Text measure, right guide"></button>
+
+<div class="dock">
+  <p class="t made" tabindex="0" data-name="p.footer">Made with <span role="img" aria-label="love">❤️</span> in London</p>
+  <div class="ctl step" role="group" aria-label="Column grid">
+    <span>Columns</span>
+    <button type="button" id="colMinus" aria-label="Fewer columns">&minus;</button>
+    <output id="colOut" aria-live="polite">12</output>
+    <button type="button" id="colPlus" aria-label="More columns">+</button>
+  </div>
+  <button type="button" class="ctl tog" id="tog" aria-pressed="false" aria-keyshortcuts="G"><i class="dot"></i><span id="togTxt">Show grid</span><kbd aria-hidden="true">G</kbd></button>
+</div>
+
+<script>
+(() => {
+'use strict';
+const root = document.documentElement, $ = s => document.querySelector(s);
+const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
+const stack = $('#stack'), cons = $('#cons'), insp = $('#insp'), bb = $('#bb'), dyn = $('#dyn'), panel = $('#panel');
+const tog = $('#tog'), togTxt = $('#togTxt'), gripL = $('#gripL'), gripR = $('#gripR'), colOut = $('#colOut');
+const els = [...document.querySelectorAll('.t')];           // document order: eyebrow, h1, statement, footer (renderCons and intro rely on it)
+const flow = els.filter(e => stack.contains(e));
+const statement = $('.statement');
+const COLS = [4, 6, 8, 12];
+// manual: a grip drag set the measure; otherwise the measure follows the statement's live max-width
+const S = {c: 12, s: 6, m: 0, mT: 0, top: 0, topT: 0, vw: 0, vh: 0, G: 0, gut: 24, colW: 0, gx0: 0, margin: 48, cons: false, manual: false};
+const VARIANTS = ['a', 'b', 'c'];
+let morphUntil = 0;   // the CSS size transition runs 300 ms; the loop must keep measuring until it lands
+const fmt = n => String(Math.round(n)); // whole pixels, as Dev Mode shows them; 22 Dec builds showed .5 values
+const spanW = s => s * S.colW + (s - 1) * S.gut;
+
+function geo() {
+  S.vw = root.clientWidth; S.vh = innerHeight;
+  const narrow = S.vw < 600;
+  S.margin = narrow ? 24 : 48; S.gut = narrow ? 16 : 24;
+  S.G = Math.min(1080, S.vw - 2 * S.margin);
+  S.colW = (S.G - (S.c - 1) * S.gut) / S.c;
+  S.gx0 = (S.vw - S.G) / 2;
+}
+function measureT() {
+  return S.manual ? spanW(S.s) : Math.min(parseFloat(getComputedStyle(statement).maxWidth), S.vw - 2 * S.margin);
+}
+
+/* ---------- construction layer ---------- */
+let R = {};
+function el(cls, i, data) {
+  const d = document.createElement('div'); d.className = cls;
+  if (i !== undefined) d.style.setProperty('--i', i);
+  if (data) d.dataset.d = '';
+  cons.appendChild(d); return d;
+}
+function buildCons(fresh) {
+  cons.textContent = ''; R = {cols: [], bands: [], pills: []};
+  for (let i = 0; i < S.c; i++) R.cols.push(el('col' + (fresh ? ' new' : ''), Math.abs(i - (S.c - 1) / 2), 1));
+  R.base = el('base', 4, 1); R.cxl = el('cxl', 2, 1); R.cyl = el('cyl', 2, 1);
+  R.gl = [el('gl', 5, 1), el('gl', 5, 1)];
+  for (let i = 0; i < 3; i++) R.bands.push(el('band', 7 + i, 1));
+  R.dim = el('dim', 6, 1);
+  R.br = [el('br', 3, 1), el('br', 4, 1), el('br', 5, 1)];
+  R.labs = {};
+  const lab = (k, cls, i) => (R.labs[k] = el('lab ' + (cls || ''), i));
+  lab('margin', '', 8); lab('col', '', 9); lab('gut', '', 10); lab('cx', '', 9); lab('cy', 'l', 9); lab('base', 'l', 9);
+  for (let i = 0; i < 3; i++) R.pills.push(el('pill', 11 + i));
+  R.dimPill = el('pill', 10);
+  R.labs.base.textContent = '8 grid';
+  colOut.textContent = S.c;
+}
+function renderCons() {
+  if (!R.base) return;
+  const {vw, vh, gx0, G, colW, gut} = S, cx = vw / 2, m = S.m;
+  // only the lines on screen: the clay object slot is display:none when no element is chosen
+  const rs = flow.filter(e => e.offsetParent !== null).map(e => e.getBoundingClientRect());
+  const top = rs[0].top, bottom = rs[rs.length - 1].bottom;
+  // until a grip is dragged the measure follows the CSS max-width, so the span label and tinted columns follow the width (it showed a fixed 6)
+  if (!S.manual && colW > 0) S.s = Math.max(1, Math.min(S.c, Math.round((S.mT + gut) / (colW + gut))));
+  R.cols.forEach((c, i) => {
+    c.style.left = gx0 + i * (colW + gut) + 'px'; c.style.width = colW + 'px';
+    c.classList.toggle('in', i >= (S.c - S.s) / 2 && i < (S.c + S.s) / 2);
+  });
+  Object.assign(R.base.style, {left: gx0 + 'px', width: G + 'px', top: top - 48 + 'px', height: bottom - top + 96 + 'px'});
+  [-1, 1].forEach((sg, k) => R.gl[k].style.left = cx + sg * m / 2 + 'px');
+  const dimY = Math.max(64, top - 72);
+  Object.assign(R.dim.style, {left: cx - m / 2 + 'px', width: m + 'px', top: dimY + 'px'});
+  Object.assign(R.dimPill.style, {left: cx + 'px', top: dimY + 'px'});
+  R.dimPill.textContent = fmt(m) + ' px, ' + S.s + ' col';
+  for (let i = 0; i < 3; i++) {
+    // one band per gap between stacked lines; spare bands hide (the stack has 3 lines since 24 Dec)
+    const gap = rs[i + 1] ? rs[i + 1].top - rs[i].bottom : 0, on = gap >= 2;
+    R.bands[i].style.display = R.pills[i].style.display = on ? '' : 'none';
+    if (!on) continue;
+    Object.assign(R.bands[i].style, {left: cx - m / 2 + 'px', width: m + 'px', top: rs[i].bottom + 'px', height: gap + 'px'});
+    Object.assign(R.pills[i].style, {left: cx + 'px', top: rs[i].bottom + gap / 2 + 'px'});
+    R.pills[i].textContent = fmt(gap);
+  }
+  // measurement brackets along the top: page margin, one column, one gutter
+  const by = 64, seg = [[0, gx0, 'margin', fmt(gx0)], [gx0, gx0 + colW, 'col', fmt(colW)], [gx0 + colW, gx0 + colW + gut, 'gut', fmt(gut)]];
+  seg.forEach(([a, b, k, t], i) => {
+    Object.assign(R.br[i].style, {left: a + 'px', width: Math.max(b - a, 1) + 'px', top: by + 'px'});
+    Object.assign(R.labs[k].style, {left: (a + b) / 2 + 'px', top: by - 18 + 'px'}); R.labs[k].textContent = t;
+  });
+  Object.assign(R.labs.cx.style, {left: cx + 'px', top: '10px'}); R.labs.cx.textContent = 'x ' + fmt(cx);
+  Object.assign(R.labs.cy.style, {left: '12px', top: vh / 2 - 20 + 'px'}); R.labs.cy.textContent = 'y ' + fmt(vh / 2);
+  Object.assign(R.labs.base.style, {left: gx0 + 'px', top: top - 24 + 'px'});
+  gripL.style.left = cx - m / 2 + 'px'; gripR.style.left = cx + m / 2 + 'px';
+  gripL.style.top = gripR.style.top = dimY + 'px';
+}
+function setCons(on) {
+  S.cons = on; cons.classList.toggle('show', on); document.body.classList.toggle('cons-on', on);
+  tog.setAttribute('aria-pressed', on); togTxt.textContent = on ? 'Hide grid' : 'Show grid'; renderCons();
+}
+function updateAria() {
+  for (const g of [gripL, gripR]) {
+    g.setAttribute('aria-valuemin', 2); g.setAttribute('aria-valuemax', S.c); g.setAttribute('aria-valuenow', S.s);
+    g.setAttribute('aria-valuetext', S.s + ' of ' + S.c + ' columns');
+  }
+}
+function setSpan(s) { if (s === S.s) return; S.s = s; S.manual = true; updateAria(); kick(); }
+function setVariant(v) {
+  if (!VARIANTS.includes(v) || root.dataset.v === v) return;
+  root.dataset.v = v; chipText();
+  morphUntil = performance.now() + 400; kick();
+}
+function setCols(c) {
+  const ratio = S.s / S.c; S.c = c;
+  S.s = Math.max(2, Math.min(c, Math.round(ratio * c / 2) * 2));
+  geo(); buildCons(true); updateAria(); kick();
+}
+tog.addEventListener('click', () => setCons(!S.cons));
+$('#colMinus').addEventListener('click', () => { const i = COLS.indexOf(S.c); if (i > 0) setCols(COLS[i - 1]); });
+$('#colPlus').addEventListener('click', () => { const i = COLS.indexOf(S.c); if (i < COLS.length - 1) setCols(COLS[i + 1]); });
+addEventListener('keydown', e => {
+  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'g' || e.key === 'G') setCons(!S.cons);
+  if (e.key === 'Escape') { tapEl = focusEl = null; setCur(); }
+});
+
+/* grips: drag or arrow keys; spans stay symmetric so both guides land on column edges */
+let drag = null;
+function snapHalf(h) {
+  let best = S.s, bd = 1e9;
+  for (let s = 2; s <= S.c; s += 2) { const d = Math.abs(spanW(s) / 2 - h); if (d < bd) { bd = d; best = s; } }
+  setSpan(best);
+}
+[[gripL, -1], [gripR, 1]].forEach(([g, sg]) => {
+  g.addEventListener('pointerdown', e => { g.setPointerCapture(e.pointerId); drag = g; document.body.classList.add('dragging'); e.preventDefault(); });
+  g.addEventListener('pointermove', e => { if (drag === g) snapHalf(Math.abs(e.clientX - S.vw / 2)); });
+  const end = () => { drag = null; document.body.classList.remove('dragging'); };
+  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+  g.addEventListener('keydown', e => {
+    const wider = e.key === 'ArrowUp' || e.key === (sg > 0 ? 'ArrowRight' : 'ArrowLeft');
+    const narrower = e.key === 'ArrowDown' || e.key === (sg > 0 ? 'ArrowLeft' : 'ArrowRight');
+    if (wider) setSpan(Math.min(S.c, S.s + 2)); else if (narrower) setSpan(Math.max(2, S.s - 2));
+    else if (e.key === 'Home') setSpan(2); else if (e.key === 'End') setSpan(S.c); else return;
+    e.preventDefault();
+  });
+});
+
+/* ---------- inspection ---------- */
+let hoverEl = null, tapEl = null, focusEl = null, cur = null, hideT = 0;
+const hex = c => '#' + c.match(/[\d.]+/g).slice(0, 3).map(n => Math.round(+n).toString(16).padStart(2, '0')).join('').toUpperCase();
+const clean = f => f.replace(/["']/g, '').trim();
+const cvs = document.createElement('canvas').getContext('2d');
+const hasLocal = f => { if (/^(sans-serif|serif|monospace|system-ui)$/.test(f)) return true;
+  const w = g => { cvs.font = '40px ' + g; return cvs.measureText('mmmwwwlliI0').width; };
+  return w('"' + f + '", monospace') !== w('monospace') || w('"' + f + '", serif') !== w('serif'); };
+function specs(e) {
+  const cs = getComputedStyle(e), size = parseFloat(cs.fontSize);
+  // report the family actually rendering: a web font if loaded, else the first installed local one in the stack
+  const stackF = cs.fontFamily.split(',').map(clean);
+  const fam = stackF.find(f => [...document.fonts].some(x => clean(x.family) === f && x.status === 'loaded') || hasLocal(f)) || stackF[stackF.length - 1];
+  const loaded = true;
+  const ls = cs.letterSpacing === 'normal' ? 0 : parseFloat(cs.letterSpacing);
+  const lh = cs.lineHeight === 'normal' ? size * 1.2 : parseFloat(cs.lineHeight);
+  const em = Math.round(ls / size * 1000) / 1000;
+  return {
+    font: (loaded ? fam : fam + ' (fallback)') + ' ' + cs.fontWeight,
+    size: fmt(size) + ' / ' + fmt(lh),
+    track: (em < 0 ? '\u2212' : '') + Math.abs(em) + 'em',
+    color: hex(cs.color)
+  };
+}
+function vline(x, y1, y2) {
+  const h = y2 - y1; if (h < 1) return '';
+  return `<i class="rl v" style="left:${x}px;top:${y1}px;height:${h}px"></i><b class="pill" style="left:${x}px;top:${y1 + h / 2}px">${fmt(h)}</b>`;
+}
+/* mode: 'first' snap + animate, 'enter' glide + animate, 'live' follow layout without animation */
+function renderInspect(mode) {
+  const e = cur; if (!e) return;
+  const r = e.getBoundingClientRect(), {vw, vh} = S, cx = vw / 2, name = e.dataset.name;
+  const i = els.indexOf(e), prev = els[i - 1], next = els[i + 1];
+  const w = r.width, h = r.height;
+  if (mode !== 'enter') bb.classList.add('snap');
+  Object.assign(bb.style, {left: r.left + 'px', top: r.top + 'px', width: w + 'px', height: h + 'px'});
+  if (mode === 'first') { void bb.offsetWidth; bb.classList.remove('snap'); }
+  else if (mode === 'enter') bb.classList.remove('snap');
+  else requestAnimationFrame(() => bb.classList.remove('snap'));
+
+  const yTop0 = prev ? prev.getBoundingClientRect().bottom : 0;
+  const yBot1 = next ? next.getBoundingClientRect().top : vh;
+  // centre line to the box edge, drawn along the top edge so it never crosses the type
+  const half = r.right - cx;
+  let centre = `<i class="rl h" style="left:${cx}px;top:${r.top}px;width:${half}px"></i>`;
+  centre += r.right + 40 < vw
+    ? `<b class="pill" style="left:${r.right + 6}px;top:${r.top}px;transform:translate(0,-50%)">${fmt(half)}</b>`
+    : `<b class="pill" style="left:${cx + half / 2}px;top:${r.top - 14}px">${fmt(half)}</b>`;
+  dyn.classList.toggle('enter', mode !== 'live');
+  dyn.innerHTML = `<i class="cl"></i>` + vline(cx, yTop0, r.top) + vline(cx, r.bottom, yBot1) + centre +
+    `<b class="tag">${name}, ${fmt(w)} × ${fmt(h)}</b>` + (S.cons ? '' : `<b class="pill" style="left:${cx}px;top:10px">x ${fmt(cx)}</b>`);
+  const tag = dyn.querySelector('.tag'), tw = tag.offsetWidth, my = r.top + h / 2;
+  if (r.left - tw - 12 >= 8) Object.assign(tag.style, {left: r.left - tw - 12 + 'px', top: my - 9 + 'px'});
+  else Object.assign(tag.style, {left: r.left + 'px', top: r.bottom + 8 + 'px'});
+
+  const narrow = vw < 600, isImg = e.classList.contains('el');
+  // the clay object is measured by its whole image box, transparent margin included (his call, 24 Dec)
+  const sp = isImg ? null : specs(e);
+  const rows = isImg ? [['Image', 'el/' + root.dataset.el + '.webp'], ['Format', 'WebP, alpha'], ['Source', '480 × 480'],
+    ['Inset L / R', fmt(r.left) + ' / ' + fmt(vw - r.right)], ['Centre \u0394x', fmt((r.left + r.right) / 2 - cx)]]
+    : [['Font', sp.font], ['Size / line', sp.size], ['Tracking', sp.track],
+    ['Colour', `<i class="sw" style="background:${sp.color}"></i>${sp.color}`],
+    ['Inset L / R', fmt(r.left) + ' / ' + fmt(vw - r.right)], ['Centre \u0394x', fmt((r.left + r.right) / 2 - cx)]];
+  panel.classList.toggle('fresh', mode !== 'live');
+  panel.innerHTML = `<div class="ph"><b>${name}</b><span>${fmt(w)} × ${fmt(h)}</span></div><dl>` +
+    rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('') + `</dl>`;
+  // spec card sits in the empty column beside the text block, level with the box; where that column does not exist it docks at the top
+  const ph = panel.offsetHeight, unionRight = Math.max(...flow.filter(f => f.offsetParent !== null).map(f => f.getBoundingClientRect().right));
+  const px = unionRight + 56;
+  panel.style.left = panel.style.right = panel.style.top = panel.style.bottom = '';
+  if (!narrow && px + 248 + 24 <= vw) {
+    panel.style.left = px + 'px'; panel.style.top = Math.min(Math.max(r.top, 16), vh - 16 - ph) + 'px';
+  } else {
+    const sr = stack.getBoundingClientRect();
+    // with the grid on, the top strip holds the measurement brackets (y 46 to 73): start the card below them
+    const pt = S.cons ? 88 : 16;
+    if (pt + ph + 16 < sr.top) { panel.style.top = pt + 'px'; if (!narrow) { panel.style.right = '16px'; } }
+    else { panel.style.bottom = narrow ? '104px' : '72px'; if (!narrow) panel.style.left = '24px'; }
+  }
+}
+function setCur() {
+  clearTimeout(hideT);
+  const n = hoverEl || tapEl || focusEl;
+  if (n) {
+    if (n === cur) return;
+    const first = !cur; cur = n;
+    document.body.classList.add('inspecting'); els.forEach(x => x.classList.toggle('cur', x === n));
+    insp.classList.add('on'); panel.classList.add('on'); renderInspect(first ? 'first' : 'enter');
+  } else if (cur) {
+    hideT = setTimeout(() => {
+      cur = null; document.body.classList.remove('inspecting'); els.forEach(x => x.classList.remove('cur'));
+      insp.classList.remove('on'); panel.classList.remove('on');
+    }, 90);
+  }
+}
+els.forEach(e => {
+  e.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse') { hoverEl = e; setCur(); } });
+  e.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse' && hoverEl === e) { hoverEl = null; setCur(); } });
+  e.addEventListener('pointerdown', ev => { if (ev.pointerType !== 'mouse') { tapEl = e; setCur(); } });
+  e.addEventListener('focusin', () => { if (e.matches(':focus-visible')) { focusEl = e; setCur(); } });
+  e.addEventListener('focusout', () => { if (focusEl === e) { focusEl = null; setCur(); } });
+});
+document.addEventListener('pointerdown', ev => {
+  if (ev.pointerType !== 'mouse' && !ev.target.closest('.t,.dock,.grip')) { tapEl = null; setCur(); }
+});
+
+/* ---------- motion loop: exponential easing, so every change glides and none jumps ---------- */
+let raf = 0, last = 0, perfDt = 16;
+function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+function step(snap) {
+  const k = (snap || mqReduce.matches) ? 1 : 1 - Math.exp(-Math.min(64, perfDt) / 85);
+  let moving = performance.now() < morphUntil;
+  S.mT = measureT();
+  S.m += (S.mT - S.m) * k; if (Math.abs(S.mT - S.m) < .1) S.m = S.mT; else moving = true;
+  // the statement keeps its own max-width unless a grip drag has set the measure
+  statement.style.width = S.manual ? S.m + 'px' : '';
+  statement.style.maxWidth = S.manual ? 'none' : '';
+  const H = stack.offsetHeight;
+  S.topT = Math.max(32, Math.round((S.vh - H) / 16) * 8);                 // top edge lands on the 8px grid
+  S.top += (S.topT - S.top) * k; if (Math.abs(S.topT - S.top) < .1) S.top = S.topT; else moving = true;
+  stack.style.transform = `translate3d(0,${S.top}px,0)`;
+  document.body.style.minHeight = Math.max(S.vh, S.topT + H + 96) + 'px';
+  renderCons(); if (cur) renderInspect('live');
+  return moving;
+}
+function tick(now) { raf = 0; perfDt = now - last; last = now; if (step(false)) raf = requestAnimationFrame(tick); }
+
+function init() {
+  const narrow = innerWidth < 600, mid = innerWidth < 1000;
+  S.c = narrow ? 6 : mid ? 8 : 12; S.s = narrow ? 4 : 6;
+  geo(); buildCons(false); updateAria();
+  chipText();
+  const H = stack.offsetHeight; S.top = S.topT = Math.max(32, Math.round((S.vh - H) / 16) * 8);
+  step(true);
+}
+addEventListener('resize', () => { geo(); S.m = S.mT; buildCons(false); step(true); });
+if (document.fonts) document.fonts.addEventListener('loadingdone', () => step(true));
+
+/* ---------- intro, about 1.1 s: guides draw on, type is unmasked line by line, guides fade away ---------- */
+function intro() {
+  if (!root.classList.contains('pre')) return;
+  cons.classList.add('intro', 'show');
+  // one stagger step per stacked line; a fixed list of four threw once the stack had three lines, leaving only the grid on screen
+  flow.forEach((e, i) => e.style.setProperty('--td', (.14 + i * .08).toFixed(2) + 's'));
+  setTimeout(() => root.classList.remove('pre'), 20);
+  setTimeout(() => cons.classList.remove('show'), 680);
+  setTimeout(() => {
+    cons.classList.remove('intro'); els.forEach(e => { e.style.removeProperty('--td'); e.classList.add('free'); });
+  }, 1500);
+}
+
+
+function chipText() {}   // review chip removed for the live page
+init();
+if (!root.classList.contains('pre')) els.forEach(e => e.classList.add('free'));
+const ready = document.fonts ? Promise.race([
+  Promise.all([document.fonts.load('400 12px "JetBrains Mono"')]),
+  new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
+ready.catch(() => {}).then(() => { step(true); intro(); });
+setTimeout(() => { root.classList.remove('pre'); els.forEach(e => e.classList.add('free')); }, 3500);   // failsafe: never leave the page hidden
+})();
+</script>
 </body>
 </html>
