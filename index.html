@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" data-v="a">
+<html lang="en-GB" data-v="a" data-el="mac-blank">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -200,11 +200,13 @@ h1{word-spacing:-.06em;font-kerning:normal}
 /* object box: 128px tall (phone 96), width from each image's aspect so the box hugs the image; Gemini's own soft shadow is
    kept in the image (cut3: flat-fielded, shadow as an alpha overlay), since a drawn shadow sat in the wrong place (his calls, 24 Dec) */
 .el{display:none;height:var(--el);width:calc(var(--el) * var(--ar,1));margin:0 auto 24px;background:var(--img) center/contain no-repeat;--el:128px}
+html[data-el=mac-blank] .el{display:block;--img:url(el/mac-blank.webp);--ar:2.367}   /* the clay Mac, screen off (his pick, 24 Dec) */
 @media (max-width:599px){.el{--el:96px;margin-bottom:16px}}  /* object to eyebrow: 24px, phone 16 (his call, 24 Dec: 16 too tight) */
 </style>
 </head>
 <body>
 <main class="stack" id="stack">
+  <div class="el t" aria-hidden="true" data-name="img.object"></div>
   <p class="t role" tabindex="0" data-name="p.eyebrow">UX &amp; Product Designer</p>
   <h1 class="t" tabindex="0" data-name="h1" aria-label="Rogerio Mota"><span class="kn" aria-hidden="true"><span style="--k:-.012em">R</span>oge<span style="--k:.014em">r</span><span style="--k:-.006em">i</span>o M<span style="--k:.006em">o</span><span style="--k:-.016em">t</span>a</span></h1>
   <p class="t statement" tabindex="0" data-name="p.statement">I design products and the tools that make them</p>
